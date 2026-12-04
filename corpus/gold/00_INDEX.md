@@ -68,6 +68,7 @@ scan. **Verify every one against the database before you rely on it.**
 | **G06** | Data plans and the PMX (manual) — `tblSegments`, F2→F11 | 2 / ocr |
 | **G07** | **Segmentation to IPR — the 16-step runbook** | 2 / ocr ⚠️ |
 | **G08** | Setting up the job (Module 4 part 1 deck) | 2 / ocr ⚠️ |
+| **G10** | **The ask engine** — `CreateGrids`, `GridCalc`, `CapValue`, read from the code | **1 / native** |
 
 ### 03_dex — name cleanup, merge-purge, mid-point, final
 
@@ -94,6 +95,14 @@ Not yet written.
 - **Writing or reading SQL:** G09 first — it says which scripts are exact and
   which names you can trust.
 - **About to copy last job's script:** G07, "Copy-forward hazards".
+- **Anything about asks, grids or tangibility:** G10. It is read from the
+  procedure bodies, so it overrides every other document here — including on
+  which Custom fields tangibility lands in.
+
+> **G10 records a live defect:** tangibility (`Custom9-11`) is calculated
+> before the $1,000 ask cap and never recalculated, so a high-value upgrade
+> donor can be asked for $1,000 and told it buys 2,250 meals when it buys
+> 2,000. See `90_PROCESS/OPEN_QUESTIONS.md`, defect A.
 
 ## What is deliberately not here
 

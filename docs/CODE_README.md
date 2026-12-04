@@ -40,23 +40,17 @@ scripts, not of the capture:
    lost the line breaks. The bodies are intact and complete; the header block
    needs its newlines put back before the file will run as a batch.
 
-## `quarantine/`
+## `quarantine/` — currently empty
 
-**Do not run these.** Same cause as above — line breaks lost on paste — but
-here it reached the body, and in T-SQL a `--` comment with no newline after it
-**comments out the rest of the line.**
+Three procedures were held here briefly. Pasting them into a Google Doc had
+lost the line breaks, and in T-SQL a `--` comment with no newline after it
+**comments out the rest of the line** — which had silently disabled 20 live
+statements in `FBW.CreateGrids`, 3 in `FBW.DataHygiene` and 1 in
+`dbo.ProcessSamples`.
 
-| File | Live statements sitting inside a comment |
-| --- | --- |
-| `FBW.CreateGrids.NEEDS-RESUPPLY.sql` | **20** — the whole grid-assignment logic |
-| `FBW.DataHygiene.NEEDS-RESUPPLY.sql` | **3** |
-| `dbo.ProcessSamples.NEEDS-RESUPPLY.sql` | **1** |
+**All three were re-supplied as `.sql` file uploads and are now in
+`verified/`** with their line breaks intact and zero damage findings.
 
-Nothing is *missing* from these files — every character is present. Only the
-newlines are gone, and the damage could be repaired by inferring where each
-comment ends. **That inference is the hazard:** get one boundary wrong and you
-silently disable a statement, which is exactly the failure being guarded
-against. So they are quarantined rather than repaired.
-
-**To fix: save the procedure to a `.sql` or `.txt` file and upload the file,
-rather than pasting into a Doc.** The bytes then arrive untouched.
+**The lesson is the method:** save a procedure to a `.sql` or `.txt` file and
+upload the file. Do not paste into a Doc — a Doc can lose structure that SQL
+depends on, and the loss is invisible until something does not run.

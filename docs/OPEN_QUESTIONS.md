@@ -8,11 +8,25 @@ until a named person confirms it.** When one does, the answer moves to
 
 | # | Question | Why it is open |
 | --- | --- | --- |
-| 1 | **FBW tangibility and monthly-ask fields: `Custom9-11` + `Custom6-8`, or `Custom2-4` + `Custom6-8`?** | The 16216 script does one thing, FBW's own Client Data Specifics says another. **Both are "official".** This affects every FBW job |
+| 1 | ~~**FBW tangibility and monthly-ask fields?**~~ **ANSWERED by the code.** `FBW.CreateGrids` writes tangibility to **`Custom9-11`** and monthly asks to **`MonthlyAsk1-3`**. The Client Data Specifics (`Custom2-4` / `Custom6-8`) does **not** match what runs. **Still worth raising:** is the spec wrong, or is the procedure wrong? See G10 | Resolved against `authority_rank: 1` source, but the spec should be corrected either way |
 | 2 | **OHF first name: `VarCont2` or `VarCont3`?** | Client Data Specifics says `VarCont3`; the 16831 DEX instructions say `VarCont2` |
 | 3 | **VON supporter-card name: `Custom4` or another Custom field?** | 16092's DEX used one, Client Data Specifics names another |
 | 4 | **`FBC` or `CFB`?** | Appears both ways. One is a client code, the other may be a scan error. G07 and G08 both flag it |
 | 5 | **FBW's example job: 15233 or 16216?** | The M4 manual teaches 16216, the part-1 deck teaches 15233. Both are real and they differ in `@RunSamples` behaviour. Which is the training job? |
+
+## Defects found in live code (confirmed from exact source)
+
+These are not ambiguities — they are things the code does that it probably
+should not. **Each needs a decision, not a confirmation.**
+
+| # | Defect | Where | Impact |
+| --- | --- | --- | --- |
+| **A** | **Tangibility (`Custom9-11`) is calculated before the $1,000 cap is applied, and never recalculated.** An `Upgrade` donor with a last gift of ~$801–999 is asked for $1,000 but told it buys the uncapped number of meals — e.g. 2,250 instead of 2,000 | `FBW.CreateGrids`, tangibility at line 153, cap at line 183 | **Donor-facing. Up to ~12% wrong, on high-value donors.** Fix: move the tangibility update after the cap. Interim: QC that `Custom9 = Format(Ask1*2,'#,###')` |
+| **B** | **The `Upgrade` and `No Upgrade` blocks each appear twice** with identical multipliers; the second pass also covers the `Control` variants | `FBW.CreateGrids` lines 72–78 / 99–105 and 81–87 / 108–114 | Result is correct today. The run log prints each label twice with different counts, and changing one block and not the other would diverge silently. The first of each pair is dead code |
+| **C** | **`FBW.CreateGrids` is described as "GRID CALCULATIONS FOR [CMHA] Segmentation"** | Header comment of a live `FBW` object | Harmless to execution; means **comments cannot be trusted to say whose logic you are reading** |
+| **D** | **`CapValue` returns `NULL`, not the cap, when a value reaches the ceiling.** FBW avoids this by always passing a cap of `0` (no ceiling) and capping separately | `FBW.CapValue` | No impact today. **Any new call site that passes a real cap will blank asks instead of capping them** |
+| **E** | **`Static Ask ($25/$50/$75)` prints no row count** | `FBW.CreateGrids` line 142 | That segment's count is invisible in the run log |
+| **F** | **A blank (`''`) `Preferred_Country` is deleted; a `NULL` one is kept** | `FBW.DataHygiene` | Records silently dropped depending on how the upload wrote the field. Check after every load |
 
 ## Things the documents assert without evidence
 
@@ -43,3 +57,17 @@ claim in them gets one of three outcomes:
    confirm or reject.
 
 *Not yet triaged — the eight files are the next batch of work.*
+
+## How to use this file going forward
+
+Add a row whenever a job raises a question the documents do not settle. When
+someone answers it:
+
+1. **Strike the row here** and note who answered and when.
+2. **Add the answer to `10_CURATED/05_confirmed/`** with their name on it.
+3. If the answer contradicts a curated document, **correct that document and
+   say so in its `source_lineage`.**
+
+The value of this file is that it stays honest about what is not known. A
+knowledge base with no open-questions list is not complete — it is just one
+that has stopped admitting the gaps.

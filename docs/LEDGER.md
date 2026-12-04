@@ -4,15 +4,15 @@
 
 | status | count | meaning |
 | --- | --- | --- |
+| `done` | 28 | Gold document written |
 | `pending` | 26 | in scope, not yet processed |
-| `done` | 25 | Gold document written |
 | `archive` | 17 | audit trail only, excluded from the index |
 | `superseded` | 13 | replaced by a better copy of the same content |
-| `resource` | 5 | unusable source — owner must re-supply |
 | `delete` | 4 | proven redundant — owner to remove |
+| `resource` | 2 | unusable source — owner must re-supply |
 | `ignore` | 1 | out of scope |
 
-**Processing progress: 25 / 51 (49%)**
+**Processing progress: 28 / 54 (51%)**
 
 ## dex_transcript (3) — 0 done, 1 pending
 
@@ -118,18 +118,18 @@
 | Template-Mid-Point-Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
 | Template-segmentation-QC-Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
 
-## sql_native_proc (13) — 10 done, 0 pending
+## sql_native_proc (13) — 13 done, 0 pending
 
 | file | status | gold output | note |
 | --- | --- | --- | --- |
-| Dbo.ProcessSamples_storedproc | `resource` | `corpus/procedures/dbo.ProcessSamples.sql` | line breaks lost on paste: 1 live statement sits inside a comment |
+| Dbo.ProcessSamples_storedproc | `done` | `corpus/procedures/dbo.ProcessSamples.sql` | re-supplied as a .sql upload; line breaks intact, 0 damage findings |
 | Dbo.Splitfield_storedproc | `done` | `corpus/procedures/dbo.SplitField.sql` | re-pasted as a Doc; verified, 0 damage findings |
 | Dbo.selectSamples_storedproc | `done` | `corpus/procedures/dbo.SelectSamples.sql` | re-pasted as a Doc; verified, 0 damage findings |
-| FBW.CapValue_scalarfucntion | `done` | `corpus/procedures/FBW.CapValue.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| FBW.CapValue_scalarfucntion | `done` | `corpus/gold/02_segmentation/G10_the_ask_engine.md` | re-pasted as a Doc; verified, 0 damage findings |
 | FBW.CreateExportTable_storedproc | `done` | `corpus/procedures/FBW.CreateExportTable.sql` | re-pasted as a Doc; verified, 0 damage findings |
-| FBW.DataHygiene_storedproc | `resource` | `corpus/procedures/FBW.DataHygiene.sql` | line breaks lost on paste: 3 live statements sit inside comments |
-| FBW_CreateGrids_storedproc | `resource` | `corpus/procedures/FBW.CreateGrids.sql` | line breaks lost on paste: 20 live statements sit inside comments |
-| FBW_GridCalc_storedproc | `done` | `corpus/procedures/FBW.GridCalc.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| FBW.DataHygiene_storedproc | `done` | `corpus/procedures/FBW.DataHygiene.sql` | re-supplied as a .sql upload; line breaks intact, 0 damage findings |
+| FBW_CreateGrids_storedproc | `done` | `corpus/gold/02_segmentation/G10_the_ask_engine.md` | re-supplied as a .sql upload; line breaks intact, 0 damage findings |
+| FBW_GridCalc_storedproc | `done` | `corpus/gold/02_segmentation/G10_the_ask_engine.md` | re-pasted as a Doc; verified, 0 damage findings |
 | dbo.Splitpackage_storedproc | `done` | `corpus/procedures/dbo.SplitPackage.sql` | re-pasted as a Doc; verified, 0 damage findings |
 | dbo.uspGrossCounts_storedproc | `done` | `corpus/procedures/dbo.uspGrossCounts.sql` | re-pasted as a Doc; verified, 0 damage findings |
 | dbo.uspfinalPMXCounts_storedproc | `done` | `corpus/procedures/dbo.uspFinalPMXCounts.sql` | re-pasted as a Doc; verified, 0 damage findings |
