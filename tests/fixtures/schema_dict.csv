@@ -1,0 +1,11 @@
+TABLE_SCHEMA,TABLE_NAME,COLUMN_NAME,DATA_TYPE
+dbo,tblSegments,SegmentCode,varchar
+dbo,tblSegments,AskGridID,int
+dbo,tblSegments,PanelType,varchar
+dbo,tblSegments,SuppressionFlag,bit
+dbo,tblSegments,JobID,int
+FBW,tblDonors,DonorID,int
+FBW,tblDonors,LifetimeGift,money
+FBW,tblDonors,LastGiftDate,date
+dbo,tblJobs,JobID,int
+dbo,tblJobs,CampaignID,int

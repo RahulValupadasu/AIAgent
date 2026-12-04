@@ -1,0 +1,393 @@
+"""Phase 3: OCR-damage detection for SQL recovered from scans.
+
+Document 1 promised "100% verbatim SQL". That is unobtainable from a scanned
+image — OCR cannot guarantee characters, and SQL identifiers get no benefit
+from the dictionary-based error correction that rescues prose, because
+`tblSegments` and `LMKF` are not words.
+
+So we do not claim fidelity. We *measure* it, with three deterministic checks
+that need no LLM and no judgement:
+
+  1. Parse       — sqlglot either parses the statement or it does not. OCR
+                   damage very often lands on punctuation and breaks parsing
+                   outright, which is a free, certain signal.
+  2. Homoglyphs  — characters OCR is known to confuse, flagged positionally
+                   so a human looks at a line rather than a file.
+  3. Identifiers — every table/column name cross-checked against a ground-truth
+                   dictionary from INFORMATION_SCHEMA. An identifier that is
+                   *close to* a real one but not equal is the signature of OCR
+                   damage, and is the single highest-value finding here.
+
+Check 3 is what turns an untrustworthy blob into a short, bounded list of
+lines to verify by eye. It needs only read access to run, once:
+
+    SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE
+    FROM INFORMATION_SCHEMA.COLUMNS
+    ORDER BY TABLE_SCHEMA, TABLE_NAME, ORDINAL_POSITION;
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import sqlglot
+from sqlglot import exp
+from rapidfuzz import process as fuzz_process
+
+# Characters OCR substitutes for one another, and characters that have no
+# business being in SQL at all (smart quotes, dashes, non-breaking spaces).
+SUSPECT_CHARS = {
+    "‘": "left single smart quote -> should be '",
+    "’": "right single smart quote -> should be '",
+    "“": "left double smart quote -> should be \"",
+    "”": "right double smart quote -> should be \"",
+    "–": "en dash -> should be - or --",
+    "—": "em dash -> should be - or --",
+    "−": "unicode minus -> should be -",
+    "≥": "greater-equal glyph -> should be >=",
+    "≤": "less-equal glyph -> should be <=",
+    "≠": "not-equal glyph -> should be <> or !=",
+    " ": "non-breaking space",
+    "·": "middle dot",
+    "□": "OCR could-not-read box",
+    "�": "replacement char (decode failure)",
+    "|": "pipe - frequently a misread lowercase l or digit 1",
+}
+
+# Shape-based homoglyph detection is a trap: any rule keyed on the *letters*
+# l/I/O fires on PROCEDURE, FROM, PanelType and most correct identifiers, which
+# buries the real findings. The actual discriminator is a *digit* embedded in an
+# otherwise alphabetic identifier — `tblSegments` (letter l) is fine,
+# `tb1Segments` (digit 1) is damage. We only flag that, and only off-keyword.
+HOMOGLYPH_PATTERNS = [
+    (
+        re.compile(r"\b(?=[A-Za-z_]*[01])[A-Za-z_]*[A-Za-z]{2}[01][A-Za-z]{2}[A-Za-z0-9_]*\b"),
+        "digit 0/1 embedded in an alphabetic identifier (likely a misread O/l/I)",
+    ),
+    (re.compile(r"\brn[aeiou]"), "'rn' may be a misread 'm'"),
+    (re.compile(r"[A-Za-z]{2,}\s+_\s*[A-Za-z]"), "underscore separated by spaces (lost ligature)"),
+]
+
+# Comparing against a digit is normal; comparing against a bare letter O or l is
+# a misread digit. Catch `= O` / `> l` without flagging real column comparisons.
+BARE_LETTER_LITERAL = re.compile(r"(?:=|<|>|<=|>=|<>)\s*([OolI])\s*(?:;|$|\)|\s+(?:AND|OR)\b)", re.I)
+
+# sqlglot knows the dialect's reserved words, but a cheap local set keeps the
+# character-level scan from reporting keywords as suspicious identifiers.
+SQL_KEYWORDS = {
+    "select", "from", "where", "and", "or", "not", "null", "insert", "into",
+    "update", "delete", "create", "alter", "drop", "procedure", "proc", "function",
+    "view", "table", "as", "begin", "end", "declare", "set", "exec", "execute",
+    "inner", "outer", "left", "right", "join", "on", "group", "by", "order",
+    "having", "union", "all", "distinct", "case", "when", "then", "else",
+    "int", "varchar", "nvarchar", "bit", "money", "date", "datetime", "char",
+    "primary", "key", "foreign", "references", "index", "with", "values",
+    "like", "between", "in", "is", "top", "newid", "cast", "convert", "isnull",
+    "coalesce", "count", "sum", "avg", "min", "max", "returns", "output",
+}
+
+# How close a bad identifier must be to a real one before we call it damage
+# rather than something genuinely absent from the schema.
+NEAR_MISS_THRESHOLD = 78.0
+
+
+@dataclass
+class Finding:
+    severity: str  # error | warn | info
+    check: str
+    line: int | None
+    detail: str
+    suggestion: str | None = None
+
+
+@dataclass
+class SqlReport:
+    path: str
+    statements_parsed: int = 0
+    statements_failed: int = 0
+    identifiers_found: list[str] = field(default_factory=list)
+    unknown_identifiers: list[str] = field(default_factory=list)
+    findings: list[Finding] = field(default_factory=list)
+    verdict: str = "unknown"
+
+
+def load_schema_dictionary(path: Path) -> set[str]:
+    """Ground truth from INFORMATION_SCHEMA, as JSON or CSV.
+
+    JSON: [{"TABLE_SCHEMA":..,"TABLE_NAME":..,"COLUMN_NAME":..}, ...]
+    CSV : header row with those column names.
+    """
+    names: set[str] = set()
+    text = path.read_text(encoding="utf-8", errors="replace")
+    rows: list[dict] = []
+    if path.suffix.lower() == ".json":
+        rows = json.loads(text)
+    else:
+        import csv
+        from io import StringIO
+
+        rows = list(csv.DictReader(StringIO(text)))
+
+    for r in rows:
+        schema = (r.get("TABLE_SCHEMA") or r.get("table_schema") or "").strip()
+        table = (r.get("TABLE_NAME") or r.get("table_name") or "").strip()
+        col = (r.get("COLUMN_NAME") or r.get("column_name") or "").strip()
+        if table:
+            names.add(table)
+            if schema:
+                names.add(f"{schema}.{table}")
+        if col:
+            names.add(col)
+    return names
+
+
+def _char_checks(sql: str) -> list[Finding]:
+    out: list[Finding] = []
+    for lineno, line in enumerate(sql.splitlines(), start=1):
+        for ch, why in SUSPECT_CHARS.items():
+            if ch in line:
+                col = line.index(ch) + 1
+                out.append(
+                    Finding(
+                        severity="error" if ch != "|" else "warn",
+                        check="suspect_char",
+                        line=lineno,
+                        detail=f"U+{ord(ch):04X} at col {col}: {why}",
+                        suggestion="Replace with the ASCII equivalent and re-verify against the page image.",
+                    )
+                )
+        for pat, why in HOMOGLYPH_PATTERNS:
+            for m in pat.finditer(line):
+                token = m.group(0)
+                if token.lower().strip("_") in SQL_KEYWORDS:
+                    continue
+                out.append(
+                    Finding(
+                        severity="warn",
+                        check="homoglyph_shape",
+                        line=lineno,
+                        detail=f"{why}: {token!r}",
+                        suggestion="Confirm this identifier against the schema dictionary.",
+                    )
+                )
+        for m in BARE_LETTER_LITERAL.finditer(line):
+            out.append(
+                Finding(
+                    severity="error",
+                    check="letter_for_digit_literal",
+                    line=lineno,
+                    detail=f"comparison against bare letter {m.group(1)!r} where a digit belongs",
+                    suggestion=f"{m.group(1)!r} is almost certainly a misread "
+                    f"{'0' if m.group(1) in 'Oo' else '1'}.",
+                )
+            )
+    return out
+
+
+def _parse_checks(sql: str, dialect: str) -> tuple[list[Finding], list[exp.Expression]]:
+    findings: list[Finding] = []
+    trees: list[exp.Expression] = []
+    try:
+        trees = [t for t in sqlglot.parse(sql, read=dialect) if t is not None]
+    except Exception as exc:  # noqa: BLE001 - any parse failure is the signal
+        findings.append(
+            Finding(
+                severity="error",
+                check="parse",
+                line=getattr(exc, "line", None),
+                detail=f"Could not parse: {type(exc).__name__}: {str(exc)[:300]}",
+                suggestion="Parse failure on OCR'd SQL almost always means corrupted punctuation. "
+                "Compare against the page image before anything else.",
+            )
+        )
+    return findings, trees
+
+
+def _identifier_checks(
+    trees: list[exp.Expression], schema: set[str] | None
+) -> tuple[list[Finding], list[str], list[str]]:
+    findings: list[Finding] = []
+    found: set[str] = set()
+    declared: set[str] = set()
+
+    for tree in trees:
+        # sqlglot models a CREATE PROCEDURE/VIEW/FUNCTION target as an exp.Table.
+        # Checking it against a table/column dictionary is a category error and
+        # was producing a false DO_NOT_EXECUTE on correct files. Collect the DDL
+        # targets and the CTE/alias names first, then exclude them by identity.
+        ddl_target_ids: set[int] = set()
+        for create in tree.find_all(exp.Create):
+            target = create.this
+            if target is not None:
+                for tbl in [target] if isinstance(target, exp.Table) else list(
+                    target.find_all(exp.Table)
+                ):
+                    ddl_target_ids.add(id(tbl))
+                    if tbl.name:
+                        declared.add(tbl.name)
+                        if tbl.db:
+                            declared.add(f"{tbl.db}.{tbl.name}")
+        # Common table expressions and derived-table aliases are defined inline,
+        # so they will never appear in INFORMATION_SCHEMA.
+        for cte in tree.find_all(exp.CTE):
+            if cte.alias:
+                declared.add(cte.alias)
+        for alias in tree.find_all(exp.TableAlias):
+            if alias.name:
+                declared.add(alias.name)
+        # Local variables and parameters (@JobID) are not schema objects either.
+        for param in tree.find_all(exp.Parameter):
+            if param.name:
+                declared.add(param.name)
+
+        for node in tree.find_all(exp.Table):
+            if id(node) in ddl_target_ids:
+                continue
+            if node.name:
+                found.add(node.name)
+                if node.db:
+                    found.add(f"{node.db}.{node.name}")
+        for node in tree.find_all(exp.Column):
+            if node.name:
+                found.add(node.name)
+
+    # Temp tables and table variables are created at runtime, not in the schema.
+    found = {
+        f
+        for f in found
+        if f not in declared
+        and not f.startswith("#")
+        and not f.startswith("@")
+        and f.lower() not in SQL_KEYWORDS
+    }
+
+    unknown: list[str] = []
+    if schema:
+        for ident in sorted(found):
+            if ident in schema:
+                continue
+            # Case-insensitive match is fine; SQL Server is usually CI.
+            if any(ident.lower() == s.lower() for s in schema):
+                continue
+            unknown.append(ident)
+            match = fuzz_process.extractOne(ident, list(schema))
+            if match and match[1] >= NEAR_MISS_THRESHOLD:
+                findings.append(
+                    Finding(
+                        severity="error",
+                        check="identifier_near_miss",
+                        line=None,
+                        detail=(
+                            f"{ident!r} is not in the schema but is {match[1]:.0f}% similar "
+                            f"to {match[0]!r}"
+                        ),
+                        suggestion=f"Almost certainly OCR damage. Expected {match[0]!r}.",
+                    )
+                )
+            else:
+                findings.append(
+                    Finding(
+                        severity="warn",
+                        check="identifier_unknown",
+                        line=None,
+                        detail=f"{ident!r} is not in the schema dictionary and resembles nothing in it",
+                        suggestion="Either a genuinely dropped object, a temp table, or severe OCR damage.",
+                    )
+                )
+    return findings, sorted(found), unknown
+
+
+def check_sql(
+    path: Path, schema: set[str] | None = None, dialect: str = "tsql"
+) -> SqlReport:
+    rep = SqlReport(path=str(path))
+    sql = path.read_text(encoding="utf-8", errors="replace")
+
+    rep.findings += _char_checks(sql)
+    parse_findings, trees = _parse_checks(sql, dialect)
+    rep.findings += parse_findings
+    rep.statements_parsed = len(trees)
+    rep.statements_failed = 1 if parse_findings else 0
+
+    ident_findings, found, unknown = _identifier_checks(trees, schema)
+    rep.findings += ident_findings
+    rep.identifiers_found = found
+    rep.unknown_identifiers = unknown
+
+    errors = sum(1 for f in rep.findings if f.severity == "error")
+    warns = sum(1 for f in rep.findings if f.severity == "warn")
+    if errors:
+        rep.verdict = "DO_NOT_EXECUTE"
+    elif warns:
+        rep.verdict = "REVIEW_REQUIRED"
+    elif schema is None:
+        rep.verdict = "PARSES_BUT_UNVERIFIED"
+    else:
+        rep.verdict = "VERIFIED_AGAINST_SCHEMA"
+    return rep
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Detect OCR damage in recovered SQL.")
+    ap.add_argument("paths", type=Path, nargs="+", help=".sql files or directories")
+    ap.add_argument(
+        "--schema",
+        type=Path,
+        default=None,
+        help="INFORMATION_SCHEMA.COLUMNS export (.json or .csv) as ground truth",
+    )
+    ap.add_argument("--dialect", default="tsql")
+    ap.add_argument("--json-out", type=Path, default=None)
+    args = ap.parse_args(argv)
+
+    schema = load_schema_dictionary(args.schema) if args.schema else None
+    if schema:
+        print(f"Schema dictionary: {len(schema)} known identifiers\n")
+    else:
+        print(
+            "No --schema given: running parse and character checks only.\n"
+            "Identifier verification is the highest-value check here; supply a\n"
+            "schema export to enable it.\n"
+        )
+
+    files: list[Path] = []
+    for p in args.paths:
+        files.extend(sorted(p.rglob("*.sql")) if p.is_dir() else [p])
+
+    reports = [check_sql(f, schema, args.dialect) for f in files]
+
+    worst = {"DO_NOT_EXECUTE": 0, "REVIEW_REQUIRED": 0}
+    for rep in reports:
+        print(f"=== {Path(rep.path).name}  ->  {rep.verdict}")
+        if rep.verdict in worst:
+            worst[rep.verdict] += 1
+        for f in rep.findings:
+            loc = f"L{f.line}" if f.line else "—"
+            print(f"  [{f.severity.upper():5}] {loc:>5} {f.check}: {f.detail}")
+            if f.suggestion:
+                print(f"          -> {f.suggestion}")
+        if not rep.findings:
+            print("  no findings")
+        print()
+
+    print(
+        f"{len(reports)} file(s): "
+        f"{worst['DO_NOT_EXECUTE']} must not be executed, "
+        f"{worst['REVIEW_REQUIRED']} need review."
+    )
+
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(
+            json.dumps([asdict(r) for r in reports], indent=2), encoding="utf-8"
+        )
+    return 1 if worst["DO_NOT_EXECUTE"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

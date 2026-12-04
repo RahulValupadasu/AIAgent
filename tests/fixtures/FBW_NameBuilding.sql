@@ -1,0 +1,4 @@
+CREATE PROCEDURE FBW.NameBuilding @CampaignID INT AS
+BEGIN
+  SELECT 1;
+END
