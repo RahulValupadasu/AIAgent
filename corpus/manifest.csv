@@ -59,13 +59,13 @@ drive_id,title,mime,size,category,decision,status,gold_path,note
 1r9t7oOQm3ZVej8_uTvKPqi6-Z0jjwxI-,dbo_processSamples_storedproc.pdf,application/pdf,869850,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
 1e8bRcGfb5tsmQYr8WjSp_nk3X70LqoOU,dbo_uspFinalPMXCounts_storedproc.pdf,application/pdf,1114589,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
 1EBVL6pN3fLfdAyE2hp2yfQsDU0FfXDFn,dbo_uspGrossCounts_storedproc.pdf,application/pdf,718152,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1g88onVswQxF5mE3vgUORC9H7gxb_8gRM,02-direct response 101,application/pdf,29718339,training_deck,process,resource,,OCR returned ZERO text: 53 blank page placeholders. Needs rescan or the original PPTX.
+1g88onVswQxF5mE3vgUORC9H7gxb_8gRM,02-direct response 101,application/pdf,29718339,training_deck,process,resource,,"29MB, zero extractable text - re-source or re-export with OCR"
 1VeTkwRdcwYopu4j2fFB1ee4iCqn3tbnJ,05- The data team and how a job runs.pdf,application/pdf,14477962,training_deck,process,done,corpus/gold/01_foundation/G01_data_team_and_job_lifecycle.md,PowerPoint slide deck
 1sZx6awmIozmNRevzIlZ1avpl4LX0vBqS,06- Data Plans and the PMX.pdf,application/pdf,11942087,training_deck,process,done,corpus/gold/02_segmentation/G02_data_plans_and_pmx.md,PowerPoint slide deck
 1VI_48VevfV6ZtQR3gTvPHIOk0RdvhRXY,07- Module 3 Getting Client Data In.pdf,application/pdf,9377411,training_deck,process,done,corpus/gold/02_segmentation/G03_getting_client_data_in_deck.md,PowerPoint slide deck
-1xjjSYD_OvEkrFONOC_pNerJUD92I7pIu,08-M4 PART 1- SETTING UP THE JOB.pdf,application/pdf,7919284,training_deck,process,pending,,PowerPoint slide deck
-1fo1xn6XGndobpnmAlEXn6H-iYTFQxX-I,M0- direct mail fundraising.pdf,application/pdf,27170781,training_manual,process,pending,,written reference manual
-1m7ETnlEYhUixE8HnlT7yXiftgGFVztX_,M1- Blakely and the data team.pdf,application/pdf,17870977,training_manual,process,pending,,written reference manual
-1hqkn747gKJaj0LXHyZU2LzcgURFnAqvL,M2 - Data Plans and the PMX.pdf,application/pdf,12495512,training_manual,process,pending,,written reference manual
+1xjjSYD_OvEkrFONOC_pNerJUD92I7pIu,08-M4 PART 1- SETTING UP THE JOB.pdf,application/pdf,7919284,training_deck,process,done,corpus/gold/02_segmentation/G08_setting_up_the_job_deck.md,PowerPoint slide deck
+1fo1xn6XGndobpnmAlEXn6H-iYTFQxX-I,M0- direct mail fundraising.pdf,application/pdf,27170781,training_manual,process,resource,,"12 pages, 27MB, zero text layer (no OCR at all) - re-source or re-export with OCR"
+1m7ETnlEYhUixE8HnlT7yXiftgGFVztX_,M1- Blakely and the data team.pdf,application/pdf,17870977,training_manual,process,done,corpus/gold/01_foundation/G05_blakely_and_the_data_team_manual.md,written reference manual
+1hqkn747gKJaj0LXHyZU2LzcgURFnAqvL,M2 - Data Plans and the PMX.pdf,application/pdf,12495512,training_manual,process,done,corpus/gold/02_segmentation/G06_data_plans_and_pmx_manual.md,written reference manual
 1Wjao4-teWgdCcVitOFQqeG44y5iQ3PLe,M3-Extraction.pdf,application/pdf,11084853,training_manual,process,done,corpus/gold/02_segmentation/G04_extraction_reference_manual.md,written reference manual
-183XyRErRYL-UdPnIm4oqEw_6QVXRVoLs,M4- Segmentation to IPR.pdf,application/pdf,14439416,training_manual,process,pending,,written reference manual
+183XyRErRYL-UdPnIm4oqEw_6QVXRVoLs,M4- Segmentation to IPR.pdf,application/pdf,14439416,training_manual,process,done,corpus/gold/02_segmentation/G07_segmentation_to_ipr_runbook.md,written reference manual

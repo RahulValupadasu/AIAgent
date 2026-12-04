@@ -4,13 +4,14 @@
 
 | status | count | meaning |
 | --- | --- | --- |
-| `pending` | 35 | in scope, not yet processed |
+| `pending` | 25 | in scope, not yet processed |
 | `archive` | 17 | audit trail only, excluded from the index |
-| `resource` | 13 | unusable source — owner must re-supply |
+| `resource` | 15 | unusable source — owner must re-supply |
+| `done` | 8 | Gold document written |
 | `delete` | 4 | proven redundant — owner to remove |
 | `ignore` | 1 | out of scope |
 
-**Processing progress: 0 / 35 (0%)**
+**Processing progress: 8 / 33 (24%)**
 
 ## dex_transcript (3) — 0 done, 1 pending
 
@@ -122,22 +123,22 @@
 | dbo_uspFinalPMXCounts_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
 | dbo_uspGrossCounts_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
 
-## training_deck (5) — 0 done, 5 pending
+## training_deck (5) — 4 done, 0 pending
 
 | file | status | gold output | note |
 | --- | --- | --- | --- |
-| 02-direct response 101 | `pending` | — | PowerPoint slide deck |
-| 05- The data team and how a job runs.pdf | `pending` | — | PowerPoint slide deck |
-| 06- Data Plans and the PMX.pdf | `pending` | — | PowerPoint slide deck |
-| 07- Module 3 Getting Client Data In.pdf | `pending` | — | PowerPoint slide deck |
-| 08-M4 PART 1- SETTING UP THE JOB.pdf | `pending` | — | PowerPoint slide deck |
+| 02-direct response 101 | `resource` | — | 29MB, zero extractable text - re-source or re-export with OCR |
+| 05- The data team and how a job runs.pdf | `done` | `corpus/gold/01_foundation/G01_data_team_and_job_lifecycle.md` | PowerPoint slide deck |
+| 06- Data Plans and the PMX.pdf | `done` | `corpus/gold/02_segmentation/G02_data_plans_and_pmx.md` | PowerPoint slide deck |
+| 07- Module 3 Getting Client Data In.pdf | `done` | `corpus/gold/02_segmentation/G03_getting_client_data_in_deck.md` | PowerPoint slide deck |
+| 08-M4 PART 1- SETTING UP THE JOB.pdf | `done` | `corpus/gold/02_segmentation/G08_setting_up_the_job_deck.md` | PowerPoint slide deck |
 
-## training_manual (5) — 0 done, 5 pending
+## training_manual (5) — 4 done, 0 pending
 
 | file | status | gold output | note |
 | --- | --- | --- | --- |
-| M0- direct mail fundraising.pdf | `pending` | — | written reference manual |
-| M1- Blakely and the data team.pdf | `pending` | — | written reference manual |
-| M2 - Data Plans and the PMX.pdf | `pending` | — | written reference manual |
-| M3-Extraction.pdf | `pending` | — | written reference manual |
-| M4- Segmentation to IPR.pdf | `pending` | — | written reference manual |
+| M0- direct mail fundraising.pdf | `resource` | — | 12 pages, 27MB, zero text layer (no OCR at all) - re-source or re-export with OCR |
+| M1- Blakely and the data team.pdf | `done` | `corpus/gold/01_foundation/G05_blakely_and_the_data_team_manual.md` | written reference manual |
+| M2 - Data Plans and the PMX.pdf | `done` | `corpus/gold/02_segmentation/G06_data_plans_and_pmx_manual.md` | written reference manual |
+| M3-Extraction.pdf | `done` | `corpus/gold/02_segmentation/G04_extraction_reference_manual.md` | written reference manual |
+| M4- Segmentation to IPR.pdf | `done` | `corpus/gold/02_segmentation/G07_segmentation_to_ipr_runbook.md` | written reference manual |
