@@ -111,9 +111,15 @@ MISSING_OPERATOR = re.compile(
     re.I,
 )
 
-# An assignment that lost its '=': `select @FCol COALESCE(...)`.
+# An assignment that lost its '=': `set @FCol COALESCE(...)`.
+#
+# SELECT is deliberately NOT included. `SELECT @TotalRows as TotalRows` and even
+# `SELECT @TotalRows TotalRows` are legal display queries — the second word is a
+# column alias, not a lost assignment. Including SELECT flagged a correct line
+# in template_mid_point_script.sql. SET has no alias form, so there the pattern
+# is unambiguous.
 MISSING_ASSIGNMENT = re.compile(
-    r"\b(?:SELECT|SET)\s+(@[A-Za-z_][A-Za-z0-9_]*)\s+(?!=)([A-Za-z_(])", re.I
+    r"\bSET\s+(@[A-Za-z_][A-Za-z0-9_]*)\s+(?!=)([A-Za-z_(])", re.I
 )
 
 # sqlglot knows the dialect's reserved words, but a cheap local set keeps the
@@ -185,9 +191,58 @@ def load_schema_dictionary(path: Path) -> set[str]:
     return names
 
 
+def mask_noncode(sql: str) -> str:
+    """Blank out comment text and string-literal contents, keeping positions.
+
+    Calibrating against the seven native-text scripts showed every lexical
+    check firing on material that cannot affect execution:
+
+      --1.a. Killfiles check      -> read as `a. Killfiles`, "space after dot"
+      --Moved function to _master_ -> read as `to _m`, "lost ligature"
+      '||' AS '||'                 -> read as a misread `l` or `1`
+      -- ... O.[Constituent ID]    -> read as a damaged identifier
+
+    OCR damage inside a comment cannot break a run, and a string literal's
+    contents are data, not identifiers. Both are therefore replaced with
+    spaces: same line count, same column numbers, no false findings. Only the
+    delimiters are kept, so a check can still see that something was there.
+    """
+    out: list[str] = []
+    i, n = 0, len(sql)
+    while i < n:
+        two = sql[i : i + 2]
+        if two == "--":
+            j = sql.find("\n", i)
+            j = n if j == -1 else j
+            out.append("--" + " " * (j - i - 2))
+            i = j
+        elif two == "/*":
+            j = sql.find("*/", i + 2)
+            j = n if j == -1 else j + 2
+            # Keep newlines so line numbers stay correct.
+            out.append("".join("\n" if c == "\n" else " " for c in sql[i:j]))
+            i = j
+        elif sql[i] == "'":
+            j = i + 1
+            while j < n:
+                if sql[j] == "'":
+                    if j + 1 < n and sql[j + 1] == "'":  # escaped quote
+                        j += 2
+                        continue
+                    j += 1
+                    break
+                j += 1
+            out.append("'" + "".join("\n" if c == "\n" else " " for c in sql[i + 1 : j - 1]) + "'")
+            i = j
+        else:
+            out.append(sql[i])
+            i += 1
+    return "".join(out)
+
+
 def _char_checks(sql: str) -> list[Finding]:
     out: list[Finding] = []
-    for lineno, line in enumerate(sql.splitlines(), start=1):
+    for lineno, line in enumerate(mask_noncode(sql).splitlines(), start=1):
         for ch, why in SUSPECT_CHARS.items():
             if ch in line:
                 col = line.index(ch) + 1
@@ -237,16 +292,11 @@ def _char_checks(sql: str) -> list[Finding]:
                     suggestion=f"Should be {m.group(1)}.{m.group(2)}",
                 )
             )
-        for m in BRACKET_SPACE.finditer(line):
-            out.append(
-                Finding(
-                    severity="error",
-                    check="space_in_identifier",
-                    line=lineno,
-                    detail=f"space inside a CamelCase bracketed identifier: {m.group(0)!r}",
-                    suggestion=f"Likely [{m.group(1)}{m.group(2)}]",
-                )
-            )
+        # NOTE: BRACKET_SPACE is intentionally not checked here. Brackets exist
+        # in T-SQL precisely so an identifier may contain spaces, and the corpus
+        # has real ones: `[Constituent ID]`, `[Monthly donors with last gift
+        # date match file for Blakely]`. Whether a space is damage can only be
+        # decided against the schema, so the test lives in _identifier_checks.
         for m in BUILTIN_MANGLED.finditer(line):
             left, right = m.group(1).lower(), m.group(2).lower()
             # `THEN ISNULL(` is a keyword followed by a correct builtin, not a
@@ -318,22 +368,29 @@ def _parse_checks(sql: str, dialect: str) -> tuple[list[Finding], list[exp.Expre
     trees: list[exp.Expression] = []
     try:
         trees = [t for t in sqlglot.parse(sql, read=dialect) if t is not None]
-    except Exception as exc:  # noqa: BLE001 - any parse failure is the signal
+    except Exception as exc:  # noqa: BLE001
+        # WARN, not ERROR. sqlglot's T-SQL coverage is incomplete: five of the
+        # seven byte-exact native scripts in this corpus fail to parse on
+        # `USE [db]`, a bare `return`, batch-level control flow and client
+        # procedure bodies. Treating that as damage marked known-good files
+        # DO_NOT_EXECUTE. A parse failure is a reason to read the file, not a
+        # verdict on its fidelity — only the lexical and identifier checks,
+        # which have been calibrated against those seven files, carry errors.
         findings.append(
             Finding(
-                severity="error",
+                severity="warn",
                 check="parse",
                 line=getattr(exc, "line", None),
-                detail=f"Could not parse: {type(exc).__name__}: {str(exc)[:300]}",
-                suggestion="Parse failure on OCR'd SQL almost always means corrupted punctuation. "
-                "Compare against the page image before anything else.",
+                detail=f"sqlglot could not parse this: {type(exc).__name__}: {str(exc)[:200]}",
+                suggestion="Expected on real T-SQL batches, so not damage on its own. On a scanned "
+                "source, check the reported line against the page image for lost punctuation.",
             )
         )
     return findings, trees
 
 
 def _identifier_checks(
-    trees: list[exp.Expression], schema: set[str] | None
+    trees: list[exp.Expression], schema: set[str] | None, sql: str = ""
 ) -> tuple[list[Finding], list[str], list[str]]:
     findings: list[Finding] = []
     found: set[str] = set()
@@ -390,6 +447,26 @@ def _identifier_checks(
         and f.lower() not in SQL_KEYWORDS
     }
 
+    # A bracketed identifier containing a space is legal T-SQL and the corpus
+    # has real ones. It is only damage if removing the space produces a name
+    # the schema knows and the spaced form is unknown — which needs the
+    # dictionary, so the test belongs here rather than in the lexical scan.
+    if schema:
+        for m in BRACKET_SPACE.finditer(mask_noncode(sql)):
+            spaced, joined = m.group(0)[1:-1], f"{m.group(1)}{m.group(2)}"
+            lower = {s_.lower() for s_ in schema}
+            if spaced.lower() in lower or joined.lower() not in lower:
+                continue
+            findings.append(
+                Finding(
+                    severity="error",
+                    check="space_in_identifier",
+                    line=sql[: m.start()].count("\n") + 1,
+                    detail=f"{m.group(0)!r} is not in the schema, but [{joined}] is",
+                    suggestion=f"Injected space. Should be [{joined}].",
+                )
+            )
+
     unknown: list[str] = []
     if schema:
         for ident in sorted(found):
@@ -438,7 +515,7 @@ def check_sql(
     rep.statements_parsed = len(trees)
     rep.statements_failed = 1 if parse_findings else 0
 
-    ident_findings, found, unknown = _identifier_checks(trees, schema)
+    ident_findings, found, unknown = _identifier_checks(trees, schema, sql)
     rep.findings += ident_findings
     rep.identifiers_found = found
     rep.unknown_identifiers = unknown

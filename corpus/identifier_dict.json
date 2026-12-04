@@ -1,6 +1,30 @@
 [
   {
     "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#P4W",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tempFieldWords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tmpColumns",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tmpDataPanelComparison",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
     "TABLE_NAME": "#tmpNamesCleaningStep1",
     "COLUMN_NAME": "",
     "DATA_TYPE": ""
@@ -13,7 +37,187 @@
   },
   {
     "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tmpNetRecords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tmpScanline",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "16216F - FBW Holiday Donor",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "16216F - FBW Holiday Donor.dbo",
+    "TABLE_NAME": "Export",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "16220 FBW 26 Year End DM Data Plan v3 New Variables - Variable Strategy",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "AC",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "BEAS07\\EXECUTION.16216F - FBW Holiday Donor.Phase4_FinalWork",
+    "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "BEAS07\\RELIC.Prime-Blakely Data Sharing.dbo",
+    "TABLE_NAME": "tblNetRecordsFromPrime",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "CTE",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Canada City Data",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "CheckDigit",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Components",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Custom11",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "EACH",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "EXPORT",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Export",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "FBW",
+    "TABLE_NAME": "vwQCGridCheckLG",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "GrossMailingRecords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Haystack",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Input",
+    "TABLE_NAME": "GrossMailingRecords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Input",
+    "TABLE_NAME": "SuppressionRecords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Lang",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "MAILDATE",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Monthly donors with last gift date match file for Blakely",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "NCOA_OUT",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Name",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
     "TABLE_NAME": "NameSplit_Output",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Names",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "P3W",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "P4W",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "PackageCounts",
     "COLUMN_NAME": "",
     "DATA_TYPE": ""
   },
@@ -26,12 +230,342 @@
   {
     "TABLE_SCHEMA": "Phase1_Cleansing",
     "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase2_AddressCorrection",
+    "TABLE_NAME": "tmpCorrectedData",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase2_AddressCorrection",
+    "TABLE_NAME": "tmpDNM_Data",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase2_AddressCorrection",
+    "TABLE_NAME": "tmpNCOA_Data",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase3_MergePurge",
+    "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "Samples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "Seeds",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "seeds",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "uspFinalSamples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "uspSeedsSamples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "uspStandardAddressFixups",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "uspUpdateRepository",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase4_FinalWork",
+    "TABLE_NAME": "working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Raw",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Repository",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "S",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Samples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "SamplesCTE",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Scanline",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Seeds",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "SeedsCTE",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Segmented",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Suppressed",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "SuppressionRecords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Suppressions",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "T",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Tally",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Varcont3",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "W",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "W1",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "W3",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "W4",
     "COLUMN_NAME": "",
     "DATA_TYPE": ""
   },
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "YEDM-26 Cash Only",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "Canada City Data",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "spoFileCounts",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "tblBannedTerms",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "tblCityProvinceMap",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "tblClients",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "tblDocketFile",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "_Master_.dbo",
+    "TABLE_NAME": "tblProvinces",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "all",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "any",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "below",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "columns",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "condition",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "cte",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "16220 FBW 26 Year End DM Data Plan v3 New Variables - Variable Strategy",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "Monthly donors with last gift date match file for Blakely",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "NCOA_OUT",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "YEDM-26 Cash Only",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "spoTableCounts",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "uspHouseholdDupeCheck",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "uspIndividualDupeCheck",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "uspSpousalDupeCheck",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "uspUpdateRepository",
     "COLUMN_NAME": "",
     "DATA_TYPE": ""
   },
@@ -43,7 +577,283 @@
   },
   {
     "TABLE_SCHEMA": "",
+    "TABLE_NAME": "empty",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "export",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "input",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "input",
+    "TABLE_NAME": "SuppressionRecords",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "input",
+    "TABLE_NAME": "uspInputSamples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "master",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "name",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "phase3",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "phase4",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "samples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "seeds",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "sp_sqlexec",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "spoFileCounts",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "spoTableCounts",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "suppressed",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "sys",
+    "TABLE_NAME": "columns",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "sys",
+    "TABLE_NAME": "tables",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tables",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblBannedTerms",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblCityProvinceMap",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblClients",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblDocketFile",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblNetRecordsFromPrime",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblProvinces",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tblSegments",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "the",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tmpCorrectedData",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tmpDNM_Data",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "tmpNCOA_Data",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspApplyMissedDupes",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspClientScanlineQC",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspCreateFinderScanlineCNHF",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspFinalSamples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspHouseholdDupeCheck",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspIndividualDupeCheck",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspInputSamples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspSeedsSamples",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspSpousalDupeCheck",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspStandardAddressFixups",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "uspUpdateRepository",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwCheckDoubleQuotes",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
     "TABLE_NAME": "vwProjectDetails",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwQCCheckPhoneEmail",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwQCDuplicatesinExport",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwQCGridCalculations",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwQCGridCheckLG",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwQCGridRepeatValues",
     "COLUMN_NAME": "",
     "DATA_TYPE": ""
   },
@@ -51,6 +861,78 @@
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "w",
     "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ADD",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ADD2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "AIOUE",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ASCII",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Addrline 1 Length",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Addrline 2 Length",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Addrline 3 Length",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CHAR",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CITY",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "COUNTRY",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Canada City Data",
     "DATA_TYPE": ""
   },
   {
@@ -122,6 +1004,18 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "ClientShortName",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Constituent ID",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "Contact_Primary_Addressee",
     "DATA_TYPE": ""
   },
@@ -134,7 +1028,85 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "Custom2 English",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Custom2 French",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Custom3 English",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Custom3 French",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Custom4 English",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Custom4 French",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "DonationMatrix",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "F1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "F2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "File",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "FirstNames",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Generic Category",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Geographical Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "GrossMailingRecords",
     "DATA_TYPE": ""
   },
   {
@@ -146,7 +1118,73 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "Input",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Issue",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Kfile",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "LG in 2026",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Lang",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Last Recurring Gift Amount",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "LastGiftDate",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "LastName",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Matched Value",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Max Scanline",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Min Scanline",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Monthly donors with last gift date match file for Blakely",
     "DATA_TYPE": ""
   },
   {
@@ -158,7 +1196,97 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "PC",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "PROOFRECORDS",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "PROPGATED",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "PROV",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "Phase1_Cleansing",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Phase2_AddressCorrection",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Phase4_FinalWork",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_AddrLine1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_AddrLine2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Addrline1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Addrline2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Addrline3",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_City",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Country",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Postal_Code",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_ProvinceState",
     "DATA_TYPE": ""
   },
   {
@@ -171,6 +1299,12 @@
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
     "COLUMN_NAME": "Primary_Addressee",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Addressee_Length",
     "DATA_TYPE": ""
   },
   {
@@ -194,7 +1328,67 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Org_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Org_Name_Length",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "Primary_Salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Priority",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ProvinceShort",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Qty",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Raw",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "RecordType",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Sample Record Category",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Sample Records Selected",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Samples",
     "DATA_TYPE": ""
   },
   {
@@ -224,7 +1418,19 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "Seeds",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "SeqNumber",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Split",
     "DATA_TYPE": ""
   },
   {
@@ -236,7 +1442,31 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "Suggested Correction",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Total",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "VariableContent1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent10",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent10_Length",
     "DATA_TYPE": ""
   },
   {
@@ -260,7 +1490,163 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent9",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent9_Length",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 AppealCode",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Ask1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Ask2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Ask3",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom10",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom11",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom12",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom3",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom4",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom5",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom6",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom7",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom8",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Custom9",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 PackageCode",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Preferred_Addrline1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Preferred_City",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 Scanline",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 SourceCode",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4 VariableContent3",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "W4Preferred_Addrline2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "Working",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "_Master_",
     "DATA_TYPE": ""
   },
   {
@@ -272,7 +1658,373 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "fnOFB_CheckDigit",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "killed",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "path",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "qty",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "repeated",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "spoTableCounts",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tblCityProvinceMap",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tblProvinces",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tmpNetRecords",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspApplyMissedDupes",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspHouseholdDupeCheck",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspIndividualDupeCheck",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspSeedsSamples",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspSpousalDupeCheck",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspStandardAddressFixups",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspUpdateRepository",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "value",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "vwProjectDetails",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "word",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ADDR1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ADDR2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "AddrCorrectionStatus",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Bracketed_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CANVASS",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CARRIER_ROUTE",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CNID1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "COMPANY1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CONCAT_WS",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Clean_First_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CnAdrPrf_Addrline1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CnAdrSal_Addressee",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CnAdrSal_Salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CnBio_ID",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_First_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_Last_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_Middle_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_Position",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_Title_1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Correct",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Correct_Text",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Corrected_Addrline1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "DB_NAME",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "DELIVERY_POINT",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "DNM_CODES",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "DPV",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "DataPanel",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Docket",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ExSeg",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "FULLNAME1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Field_Words",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "HeaderName",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "IN_Addr1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "IN_Addr2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "IX_tmpNetRecords_SeqNumber",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Incoming_Addr1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Incoming_Addr2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Incoming_Country",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "IndexPlacement",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "NCOA",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "NCOA_OUT",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "NEW_Addr1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "NEW_Addr2",
     "DATA_TYPE": ""
   },
   {
@@ -290,19 +2042,85 @@
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
+    "COLUMN_NAME": "POSTAL",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "PREVSeg",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "PRIMARY_LAST_NAME",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Addrline4",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Addrline5",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Email1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Email2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
     "COLUMN_NAME": "Preferred_Language",
     "DATA_TYPE": ""
   },
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
-    "COLUMN_NAME": "Primary_Middle_Name",
+    "COLUMN_NAME": "Preferred_addrline1",
     "DATA_TYPE": ""
   },
   {
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
-    "COLUMN_NAME": "Primary_Org_Name",
+    "COLUMN_NAME": "Preferred_addrline2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_FIRST_NAME",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_ID",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Import_ID",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Middle_Name",
     "DATA_TYPE": ""
   },
   {
@@ -315,6 +2133,54 @@
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
     "COLUMN_NAME": "Primary_Title_1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ROW_NUMBER",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Row",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SEGMENT",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SQL_Latin1_General_CP1_CS_AS",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "STRING_AGG",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "STRING_SPLIT",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Segment",
     "DATA_TYPE": ""
   },
   {
@@ -345,6 +2211,228 @@
     "TABLE_SCHEMA": "",
     "TABLE_NAME": "",
     "COLUMN_NAME": "Spouse_Title_1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SuppressionRecords",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "TRY_CAST",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Term",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Valid",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "XNUM",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "cnbio_id",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "columns",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "com",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "fieldLengh",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "fieldValue",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "fnCNHF_CheckDigit",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "fnCornerstone_Scanline",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "fnWWF_CheckDigit",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "object_id",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "preferred_addrline1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "primary_First_name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "primary_Last_name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "primary_id",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "primary_org_name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "primary_salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "seeds",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "segment",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "sp_sqlexec",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "spt_values",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "string_agg",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "string_split",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "suppcount",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tables",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tmpCorrectedData",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tmpDNM_Data",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "tmpNCOA_Data",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "udf_StripChars",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspFinalSamples",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "uspInputSamples",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "vwQCGridCheckLG",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "working",
     "DATA_TYPE": ""
   }
 ]

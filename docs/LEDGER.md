@@ -4,14 +4,14 @@
 
 | status | count | meaning |
 | --- | --- | --- |
-| `pending` | 25 | in scope, not yet processed |
+| `pending` | 18 | in scope, not yet processed |
 | `archive` | 17 | audit trail only, excluded from the index |
+| `done` | 15 | Gold document written |
 | `resource` | 15 | unusable source — owner must re-supply |
-| `done` | 8 | Gold document written |
 | `delete` | 4 | proven redundant — owner to remove |
 | `ignore` | 1 | out of scope |
 
-**Processing progress: 8 / 33 (24%)**
+**Processing progress: 15 / 33 (45%)**
 
 ## dex_transcript (3) — 0 done, 1 pending
 
@@ -92,17 +92,17 @@
 | incoming files, additional etc info.pdf | `pending` | — | scanned reference material |
 | previous job 16212 thankings giving donor sample.pdf | `pending` | — | scanned reference material |
 
-## sql_native (7) — 0 done, 7 pending
+## sql_native (7) — 7 done, 0 pending
 
 | file | status | gold output | note |
 | --- | --- | --- | --- |
-| DEX Data Quality QC script  | `pending` | — | native text — exact characters |
-| Name building-FBW (postcard) script | `pending` | — | native text — exact characters |
-| Name building-FBW(As provided) script | `pending` | — | native text — exact characters |
-| Segmentation_QC_Script | `pending` | — | native text — exact characters |
-| Template -Final script  | `pending` | — | native text — exact characters |
-| Template-Mid-Point-Script | `pending` | — | native text — exact characters |
-| Template-segmentation-QC-Script | `pending` | — | native text — exact characters |
+| DEX Data Quality QC script  | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
+| Name building-FBW (postcard) script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
+| Name building-FBW(As provided) script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
+| Segmentation_QC_Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
+| Template -Final script  | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
+| Template-Mid-Point-Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
+| Template-segmentation-QC-Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
 
 ## sql_scan (14)
 

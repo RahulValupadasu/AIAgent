@@ -111,3 +111,33 @@ Nothing here was deleted: the Drive connector reports `canTrash: false` and
 | `FBW-CreateExportTable_storedproc.pdf` | duplicate of the `_` version; both being re-sourced anyway |
 
 **Do not delete:** any `0X-` or `MX-` training file. All ten are needed.
+
+---
+
+## Native SQL: one more duplicate pair (measured 2026-12-04)
+
+`Segmentation_QC_Script` and `Template-segmentation-QC-Script` are **324 lines
+each and differ at exactly one character**, line 87: `ask1` vs `Ask1`. T-SQL is
+case-insensitive, so they are the same script.
+
+```
+02bcd642c884f4c88596734a64945f04  segmentation_qc_script.sql
+5774c57b20f48f8a5c7df1258ea0138e  template_segmentation_qc_script.sql
+```
+
+**Keep `Template-segmentation-QC-Script`; `Segmentation_QC_Script` adds
+nothing.** Both are preserved under `corpus/native_sql/` because the pair is
+the evidence for this verdict, but only one needs to stay in Drive.
+
+Separately, and more important than the duplication: **both files open with
+`USE [16220F - FBW Year End]`** and hard-code that job's Incoming Files path at
+line 135. The other two templates open with `USE []`. **The segmentation QC
+template was made by copying a job and never generalised** — see G09.
+
+## Correction to an earlier reading
+
+G08 originally flagged `spoFileCounts` / `spoTableCounts` as OCR damage for
+`usp*`. **They are correct as written** — both appear verbatim in the
+byte-exact native `Segmentation_QC_Script`. The codebase uses both prefixes.
+G08 has been corrected. This is the first case of the native scripts
+overturning a reading taken from a scan, which is what they are for.

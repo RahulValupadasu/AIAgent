@@ -8,7 +8,7 @@ authority_rank: 2
 source_fidelity: ocr_layer_unverified
 source_lineage:
   - "08-M4 PART 1- SETTING UP THE JOB.pdf (18 slides, Module 4 part 1, November 2026)"
-see_also: ["G07 (M4 runbook, steps 1-16)", "G06 (M2 manual)", "G02 (data plans deck)"]
+see_also: ["G07 (M4 runbook, steps 1-16)", "G06 (M2 manual)", "G02 (data plans deck)", "G09 (native SQL index)"]
 identifier_warning: true
 last_verified: 2026-12-04
 ---
@@ -21,7 +21,7 @@ Taught November 2026 (Rahul and Richard). 18 slides. This is the **classroom com
 >
 > The source is a scan of PowerPoint **in Protected View**, so slide chrome ("Previous", "Display Settings", the clock, the weather widget) is mixed into the text layer and object names are damaged. Specific items to verify before use:
 >
-> - **`spoFileCounts` / `spoTableCounts`** — almost certainly **`uspFileCounts`** and **`uspTableCounts`**. `spo` is not a prefix used anywhere else in the corpus.
+> - **`spoFileCounts` / `spoTableCounts` are correct as written.** I first read them as OCR damage for `usp*`; they are not. Both appear verbatim in the byte-exact native `Segmentation_QC_Script`: `exec [_Master_].dbo.spoFileCounts '...'` and `exec [dbo].[spoTableCounts] 'YEDM%'`. **The codebase uses both prefixes** — `spo` for these two, `usp` for `uspInputSamples`, `uspFinalSamples`, `uspUpdateRepository` and the rest. Do not "fix" them.
 > - **`LMaster_]`** is **`[_Master_]`**.
 > - **`FG2025`** in the tblSegments table is probably **`LG2025`** (the same table's other rows use `LG####`), but the row is "2025 New Donors", so it may genuinely be an FG (first gift) code. **Check the plan.**
 > - **`Pl.`** is **`P1`**; **`1.166`** is **`1,166`**; **`e`** in the toggle comment is **`0`**.
@@ -128,9 +128,14 @@ EXEC [FBW].ProcessKillFiles   -- FBW jobs
 4. **Count both sides:**
 
 ```sql
-EXEC [_Master_].dbo.uspFileCounts  '<folder>'   -- on the folder
-EXEC            dbo.uspTableCounts '<pattern>'  -- on the tables
+-- Verified against the native Segmentation_QC_Script, which calls both:
+exec [_Master_].dbo.spoFileCounts '\\beas07\Storage\Clients\<Client>\<Year>\<Job>\Segmentation\Incoming Files'
+exec [dbo].[spoTableCounts] 'YEDM%'    -- the incoming-file prefix
+exec [dbo].[spoTableCounts] '%match%'  -- the match files
+select count(1) from Names
 ```
+
+**`spoFileCounts` moved to `[_Master_]`** — the script carries the comment `--Moved function to _master_`. A job-local call will not resolve.
 
 > **Every file's record count must match its table. If one doesn't, stop and find out why.**
 
