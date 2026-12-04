@@ -75,6 +75,47 @@ HOMOGLYPH_PATTERNS = [
 # a misread digit. Catch `= O` / `> l` without flagging real column comparisons.
 BARE_LETTER_LITERAL = re.compile(r"(?:=|<|>|<=|>=|<>)\s*([OolI])\s*(?:;|$|\)|\s+(?:AND|OR)\b)", re.I)
 
+# --- Patterns observed in this corpus specifically -------------------------
+# The scanned SQL here is screenshots of the SSMS editor, and its dominant
+# failure mode is not character substitution but SPACE INJECTION:
+#   [uspGrossCounts] -> [uspGross Counts]
+#   E.UniqueID       -> E. Unique ID
+#   ROW_NUMBER()     -> Ron Number()
+#   STRING_SPLIT()   -> string.split()
+# and, worst, DROPPED OPERATORS:
+#   where RN >= @Count -> where RN @Count
+# The last class is unrecoverable: the operator is simply not in the image.
+
+# A space immediately after a qualifier dot is never valid style and is always
+# OCR noise in practice: `E. Priority`, `S. priority`.
+DOT_SPACE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\.\s+([A-Za-z_][A-Za-z0-9_]*)")
+
+# A space inside an otherwise-CamelCase bracketed identifier.
+BRACKET_SPACE = re.compile(r"\[([A-Za-z][A-Za-z0-9_]*[a-z]) ([A-Z][A-Za-z0-9_]*)\]")
+
+# T-SQL builtins whose underscore is frequently misread as a dot or a space,
+# turning a function call into a bogus schema-qualified object reference.
+UNDERSCORE_BUILTINS = {
+    "string_split", "string_agg", "row_number", "object_id", "ansi_nulls",
+    "quoted_identifier", "scope_identity", "isnull", "datepart", "datediff",
+    "charindex", "patindex", "object_name", "col_length", "newid",
+}
+BUILTIN_MANGLED = re.compile(
+    r"\b([A-Za-z]{3,})[.\s]([A-Za-z]{3,})\s*\(",
+)
+
+# An identifier followed directly by a parameter or literal with no comparison
+# operator between them: the operator was lost in the scan.
+MISSING_OPERATOR = re.compile(
+    r"\b(?:WHERE|AND|OR)\s+([A-Za-z_][A-Za-z0-9_]*)\s+(@[A-Za-z_][A-Za-z0-9_]*|\d+)\b",
+    re.I,
+)
+
+# An assignment that lost its '=': `select @FCol COALESCE(...)`.
+MISSING_ASSIGNMENT = re.compile(
+    r"\b(?:SELECT|SET)\s+(@[A-Za-z_][A-Za-z0-9_]*)\s+(?!=)([A-Za-z_(])", re.I
+)
+
 # sqlglot knows the dialect's reserved words, but a cheap local set keeps the
 # character-level scan from reporting keywords as suspicious identifiers.
 SQL_KEYWORDS = {
@@ -182,6 +223,91 @@ def _char_checks(sql: str) -> list[Finding]:
                     detail=f"comparison against bare letter {m.group(1)!r} where a digit belongs",
                     suggestion=f"{m.group(1)!r} is almost certainly a misread "
                     f"{'0' if m.group(1) in 'Oo' else '1'}.",
+                )
+            )
+
+        # --- space-injection family ---
+        for m in DOT_SPACE.finditer(line):
+            out.append(
+                Finding(
+                    severity="error",
+                    check="space_after_qualifier",
+                    line=lineno,
+                    detail=f"space after qualifier dot: {m.group(0)!r}",
+                    suggestion=f"Should be {m.group(1)}.{m.group(2)}",
+                )
+            )
+        for m in BRACKET_SPACE.finditer(line):
+            out.append(
+                Finding(
+                    severity="error",
+                    check="space_in_identifier",
+                    line=lineno,
+                    detail=f"space inside a CamelCase bracketed identifier: {m.group(0)!r}",
+                    suggestion=f"Likely [{m.group(1)}{m.group(2)}]",
+                )
+            )
+        for m in BUILTIN_MANGLED.finditer(line):
+            left, right = m.group(1).lower(), m.group(2).lower()
+            # `THEN ISNULL(` is a keyword followed by a correct builtin, not a
+            # mangled identifier. Reject when the left side is a keyword, or
+            # when the right side is already a valid builtin on its own —
+            # otherwise every correct call site gets flagged.
+            if left in SQL_KEYWORDS or right in UNDERSCORE_BUILTINS:
+                continue
+            joined = f"{left}_{right}"
+            # Exact join catches `string.split` -> STRING_SPLIT. But OCR often
+            # also substitutes a character, so `Ron Number()` joins to
+            # `ron_number`, which is not an exact builtin. Fuzzy-match so both
+            # the space/dot damage and a co-occurring misread are caught.
+            if joined not in UNDERSCORE_BUILTINS:
+                near = fuzz_process.extractOne(joined, sorted(UNDERSCORE_BUILTINS))
+                if near and near[1] >= 85.0:
+                    out.append(
+                        Finding(
+                            severity="error",
+                            check="builtin_mangled",
+                            line=lineno,
+                            detail=f"{m.group(1)} {m.group(2)!r} is {near[1]:.0f}% similar to the "
+                            f"builtin {near[0].upper()}",
+                            suggestion=f"Should be {near[0].upper()}(...). Both the separator and "
+                            "at least one character are damaged.",
+                        )
+                    )
+                    continue
+            if joined in UNDERSCORE_BUILTINS:
+                out.append(
+                    Finding(
+                        severity="error",
+                        check="builtin_underscore_lost",
+                        line=lineno,
+                        detail=f"{m.group(1)}{m.group(0)[len(m.group(1)):len(m.group(1))+1]}"
+                        f"{m.group(2)} looks like the builtin {joined.upper()}",
+                        suggestion=f"Should be {joined.upper()}(...). As written it reads as a "
+                        "schema-qualified object and will not resolve.",
+                    )
+                )
+
+        # --- dropped-operator family (unrecoverable) ---
+        for m in MISSING_OPERATOR.finditer(line):
+            out.append(
+                Finding(
+                    severity="error",
+                    check="missing_comparison_operator",
+                    line=lineno,
+                    detail=f"no comparison operator between {m.group(1)!r} and {m.group(2)!r}",
+                    suggestion="UNRECOVERABLE from this source: the operator (>, >=, <, <=) is "
+                    "absent from the image. Re-source this procedure.",
+                )
+            )
+        for m in MISSING_ASSIGNMENT.finditer(line):
+            out.append(
+                Finding(
+                    severity="error",
+                    check="missing_assignment_operator",
+                    line=lineno,
+                    detail=f"variable {m.group(1)!r} followed by an expression with no '='",
+                    suggestion="Assignment operator lost in the scan. Re-source this procedure.",
                 )
             )
     return out

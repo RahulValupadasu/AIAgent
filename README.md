@@ -89,3 +89,23 @@ cd ../.. && PYTHONPATH=src python3 -m kbforge.inventory tests/fixtures
 PYTHONPATH=src python3 -m kbforge.sqlcheck tests/fixtures/proc_clean.sql \
     tests/fixtures/proc_ocr_damaged.sql --schema tests/fixtures/schema_dict.csv
 ```
+
+### `kbforge.harvest` — identifier dictionary from native-text SQL
+
+With no database access, `sqlcheck`'s identifier check needs ground truth from
+somewhere else. The corpus already has it: the SQL scripts stored as Google Docs
+are copy-pasted, so their characters are exact. Harvesting their identifiers
+gives a dictionary of known-good spellings good enough to catch OCR damage in
+the scanned copies.
+
+```bash
+PYTHONPATH=src python3 -m kbforge.harvest corpus/native_sql/ \
+    --schema-out corpus/identifier_dict.json
+PYTHONPATH=src python3 -m kbforge.sqlcheck corpus/ocr_recovered/ \
+    --schema corpus/identifier_dict.json
+```
+
+It is narrower than `INFORMATION_SCHEMA` — only objects those scripts touch —
+but it is real ground truth and costs nothing.
+
+See `docs/FINDINGS.md` for what the actual corpus scan found.

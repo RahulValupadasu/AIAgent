@@ -1,0 +1,350 @@
+[
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tmpNamesCleaningStep1",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "#tmpNamesCleaningStep2",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "NameSplit_Output",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase1_Cleansing",
+    "TABLE_NAME": "NameSplit_Output",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "Phase1_Cleansing",
+    "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "Working",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "dbo",
+    "TABLE_NAME": "vwProjectDetails",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "vwProjectDetails",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "w",
+    "COLUMN_NAME": "",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_Addressee",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_First_Last_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_First_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_LabelNameLine1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_LabelNameLine2",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_Last_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_NotePadName",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_Salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Cleaned_VariableContent1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "CleansingStatus",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "ClientID",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_Primary_Addressee",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Contact_Primary_Salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "FirstNames",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Initials",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "LastName",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Organization",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Phase1_Cleansing",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Prefix",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Addressee",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_First_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Key_Indicator",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Last_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Salutation",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SecondFirstNames",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SecondInitials",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SecondLastName",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SecondPrefix",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "SeqNumber",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Suffix",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent6",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent7",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "VariableContent8",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Working",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "dbo",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "vwProjectDetails",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "NameSplit_Output",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "OBJECT_ID",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Preferred_Language",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Middle_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Org_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Suffix_1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Primary_Title_1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Spouse_First_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Spouse_Last_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Spouse_Middle_Name",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Spouse_Suffix_1",
+    "DATA_TYPE": ""
+  },
+  {
+    "TABLE_SCHEMA": "",
+    "TABLE_NAME": "",
+    "COLUMN_NAME": "Spouse_Title_1",
+    "DATA_TYPE": ""
+  }
+]
