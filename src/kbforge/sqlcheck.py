@@ -136,6 +136,15 @@ SQL_KEYWORDS = {
     "coalesce", "count", "sum", "avg", "min", "max", "returns", "output",
 }
 
+# Type names, so a DECLARE is never read as a function call.
+SQL_TYPES = {
+    "int", "bigint", "smallint", "tinyint", "bit", "decimal", "numeric",
+    "money", "smallmoney", "float", "real", "date", "datetime", "datetime2",
+    "smalldatetime", "time", "char", "varchar", "nchar", "nvarchar", "text",
+    "ntext", "binary", "varbinary", "image", "uniqueidentifier", "xml",
+    "sql_variant", "table", "cursor",
+}
+
 # How close a bad identifier must be to a real one before we call it damage
 # rather than something genuinely absent from the schema.
 NEAR_MISS_THRESHOLD = 78.0
@@ -299,6 +308,13 @@ def _char_checks(sql: str) -> list[Finding]:
         # decided against the schema, so the test lives in _identifier_checks.
         for m in BUILTIN_MANGLED.finditer(line):
             left, right = m.group(1).lower(), m.group(2).lower()
+            # `@colsIsNull NVARCHAR(MAX)` is a variable declaration, not a
+            # mangled call: the left side is a variable name (preceded by @)
+            # and the right side is a type. Either fact alone is enough.
+            if m.start() > 0 and line[m.start() - 1] == "@":
+                continue
+            if right in SQL_TYPES:
+                continue
             # `THEN ISNULL(` is a keyword followed by a correct builtin, not a
             # mangled identifier. Reject when the left side is a keyword, or
             # when the right side is already a valid builtin on its own —

@@ -1,17 +1,18 @@
 # Corpus processing ledger
 
-**70 files total**
+**91 files total**
 
 | status | count | meaning |
 | --- | --- | --- |
-| `pending` | 18 | in scope, not yet processed |
+| `pending` | 26 | in scope, not yet processed |
+| `done` | 25 | Gold document written |
 | `archive` | 17 | audit trail only, excluded from the index |
-| `done` | 15 | Gold document written |
-| `resource` | 15 | unusable source — owner must re-supply |
+| `superseded` | 13 | replaced by a better copy of the same content |
+| `resource` | 5 | unusable source — owner must re-supply |
 | `delete` | 4 | proven redundant — owner to remove |
 | `ignore` | 1 | out of scope |
 
-**Processing progress: 15 / 33 (45%)**
+**Processing progress: 25 / 51 (49%)**
 
 ## dex_transcript (3) — 0 done, 1 pending
 
@@ -68,6 +69,19 @@
 | Product meeting transcript 2. | `pending` | — | native text, low authority |
 | Production meeting transcript. | `pending` | — | native text, low authority |
 
+## notebook_output (8) — 0 done, 8 pending
+
+| file | status | gold output | note |
+| --- | --- | --- | --- |
+| Blakely AD Questions & Discrepancy Patterns.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Blakely DEX Execution & MergePurge Playbook.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Blakely DP, PMX & CVR Audit Playbook.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Blakely Email, Hot List & Data Solutions Ops.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Blakely Process, Production & Terminology.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Blakely SQL Implementation & Execution Playbook.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Blakely SQL Schema & Environment.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+| Client FBW Playbook & Quirks.md | `pending` | — | LLM-written, but may hold team confirmations found nowhere else |
+
 ## other (2) — 0 done, 2 pending
 
 | file | status | gold output | note |
@@ -104,24 +118,42 @@
 | Template-Mid-Point-Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
 | Template-segmentation-QC-Script | `done` | `corpus/gold/03_dex/G09_native_sql_index.md` | native text — exact characters |
 
+## sql_native_proc (13) — 10 done, 0 pending
+
+| file | status | gold output | note |
+| --- | --- | --- | --- |
+| Dbo.ProcessSamples_storedproc | `resource` | `corpus/procedures/dbo.ProcessSamples.sql` | line breaks lost on paste: 1 live statement sits inside a comment |
+| Dbo.Splitfield_storedproc | `done` | `corpus/procedures/dbo.SplitField.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| Dbo.selectSamples_storedproc | `done` | `corpus/procedures/dbo.SelectSamples.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| FBW.CapValue_scalarfucntion | `done` | `corpus/procedures/FBW.CapValue.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| FBW.CreateExportTable_storedproc | `done` | `corpus/procedures/FBW.CreateExportTable.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| FBW.DataHygiene_storedproc | `resource` | `corpus/procedures/FBW.DataHygiene.sql` | line breaks lost on paste: 3 live statements sit inside comments |
+| FBW_CreateGrids_storedproc | `resource` | `corpus/procedures/FBW.CreateGrids.sql` | line breaks lost on paste: 20 live statements sit inside comments |
+| FBW_GridCalc_storedproc | `done` | `corpus/procedures/FBW.GridCalc.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| dbo.Splitpackage_storedproc | `done` | `corpus/procedures/dbo.SplitPackage.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| dbo.uspGrossCounts_storedproc | `done` | `corpus/procedures/dbo.uspGrossCounts.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| dbo.uspfinalPMXCounts_storedproc | `done` | `corpus/procedures/dbo.uspFinalPMXCounts.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| dbo_createpackagecounts_storedproc | `done` | `corpus/procedures/dbo.CreatePackageCounts.sql` | re-pasted as a Doc; verified, 0 damage findings |
+| do.finalcounts_storedproc | `done` | `corpus/procedures/dbo.FinalCounts.sql` | re-pasted as a Doc; verified, 0 damage findings |
+
 ## sql_scan (14)
 
 | file | status | gold output | note |
 | --- | --- | --- | --- |
 | FBW-CreateExportTable_storedproc.pdf | `delete` | — | duplicate of FBW_CreateExportTable (same proc, 1 day apart) |
-| FBW-DataHygiene_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| FBW_CapValue_Scalarfunction.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| FBW_CreateExportTable_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| FBW_CreateGrids_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| FBW_GridCalc_scalarfunction.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| FBW_SplitField_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| FBW_SplitPackage_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| dbo_SelectSamples_storedpric.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| dbo_createpackagecounts_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| dbo_finalcounts_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| dbo_processSamples_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| dbo_uspFinalPMXCounts_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
-| dbo_uspGrossCounts_storedproc.pdf | `resource` | — | SSMS screenshot: order scrambled, lines clipped, operators lost |
+| FBW-DataHygiene_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| FBW_CapValue_Scalarfunction.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| FBW_CreateExportTable_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| FBW_CreateGrids_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| FBW_GridCalc_scalarfunction.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| FBW_SplitField_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| FBW_SplitPackage_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| dbo_SelectSamples_storedpric.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| dbo_createpackagecounts_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| dbo_finalcounts_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| dbo_processSamples_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| dbo_uspFinalPMXCounts_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
+| dbo_uspGrossCounts_storedproc.pdf | `superseded` | — | replaced by the re-pasted Google Doc |
 
 ## training_deck (5) — 4 done, 0 pending
 

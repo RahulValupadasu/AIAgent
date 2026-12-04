@@ -15,6 +15,7 @@ resource     cannot be processed: the source is unusable, owner must re-supply
 delete       redundant; proven duplicate, owner to remove
 archive      keep as audit trail, exclude from the active index
 ignore       out of scope
+superseded   a better copy of the same content arrived; kept for provenance
 """
 
 from __future__ import annotations
@@ -152,7 +153,32 @@ def save(entries: list[Entry], path: Path = LEDGER) -> None:
             w.writerow(asdict(e))
 
 
-def mark(title: str, status: str, gold_path: str = "", path: Path = LEDGER) -> str:
+def add(
+    drive_id: str,
+    title: str,
+    mime: str,
+    size: int,
+    category: str,
+    decision: str,
+    status: str,
+    note: str = "",
+    gold_path: str = "",
+    path: Path = LEDGER,
+) -> str:
+    """Register a file that arrived after the ledger was seeded."""
+    entries = load(path)
+    if any(e.drive_id == drive_id for e in entries):
+        return f"already present: {title!r}"
+    entries.append(
+        Entry(drive_id, title, mime, size, category, decision, status, gold_path, note)
+    )
+    save(sorted(entries, key=lambda e: (e.category, e.title)), path)
+    return f"added: {title!r} [{category}/{status}]"
+
+
+def mark(
+    title: str, status: str, gold_path: str = "", note: str = "", path: Path = LEDGER
+) -> str:
     """Set one entry's status. Matches on exact title, else unique substring."""
     entries = load(path)
     hits = [e for e in entries if e.title.strip() == title.strip()]
@@ -163,6 +189,8 @@ def mark(title: str, status: str, gold_path: str = "", path: Path = LEDGER) -> s
     hits[0].status = status
     if gold_path:
         hits[0].gold_path = gold_path
+    if note:
+        hits[0].note = note
     save(entries, path)
     return f"ok: {hits[0].title!r} -> {status}"
 
@@ -184,6 +212,7 @@ def report(entries: list[Entry]) -> str:
         "delete": "proven redundant — owner to remove",
         "archive": "audit trail only, excluded from the index",
         "ignore": "out of scope",
+        "superseded": "replaced by a better copy of the same content",
     }
     for st, n in sorted(by_status.items(), key=lambda kv: -kv[1]):
         lines.append(f"| `{st}` | {n} | {meaning.get(st, '')} |")
@@ -227,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("title")
     m.add_argument("status")
     m.add_argument("--gold", default="")
+    m.add_argument("--note", default="")
 
     r = sub.add_parser("report", help="write/print the markdown ledger")
     r.add_argument("--out", type=Path, default=Path("docs/LEDGER.md"))
@@ -241,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
         save(entries)
         print(f"seeded {len(entries)} entries -> {LEDGER}")
     elif args.cmd == "mark":
-        print(mark(args.title, args.status, args.gold))
+        print(mark(args.title, args.status, args.gold, args.note))
     else:
         entries = load()
         md = report(entries)

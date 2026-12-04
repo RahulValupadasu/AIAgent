@@ -24,6 +24,14 @@ drive_id,title,mime,size,category,decision,status,gold_path,note
 1BCsPVzNPh5uPfAzEhHyV0Zf1wp-SRrYTfztPj8-mMfU,Blakely_KT_Master_1-17_Transcripts,application/vnd.google-apps.document,408185,kt_master,process,pending,,verified 100% superset of individuals
 1gduuOYq_orzhyKRP_Pf2wBIjYu7Z5tnqdU3xBi92204,Product meeting transcript 2.,application/vnd.google-apps.document,10225,meeting_transcript,process,pending,,"native text, low authority"
 1tBu1wrWLLBCUPOxc56HzZIfUIQe-3bmO_AEVLWPcilc,Production meeting transcript.,application/vnd.google-apps.document,8923,meeting_transcript,process,pending,,"native text, low authority"
+16otUng-RUOgac2E68fRF7P6fpnHNVOly,Blakely AD Questions & Discrepancy Patterns.md,text/markdown,15354,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+13RG0Sno-cIAHeL-V31lidHpZdg91NMBd,Blakely DEX Execution & MergePurge Playbook.md,text/markdown,25067,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+1lD-OihcW91DPzsLzn6XUMGpBTNkSFvV2,"Blakely DP, PMX & CVR Audit Playbook.md",text/markdown,21604,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+1tBGK6eVCSrYRaRo_NECd7WzgikVt1Fus,"Blakely Email, Hot List & Data Solutions Ops.md",text/markdown,14349,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+1lQ25syrCKieViVdswunVVpy4P8YyR5L3,"Blakely Process, Production & Terminology.md",text/markdown,22256,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+1Zg4ntL3APBt6sgROHuVczNXypl09GbNA,Blakely SQL Implementation & Execution Playbook.md,text/markdown,26050,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+1w7ueIKUX7icSV2QgNHxkOGdXJmU4tgp1,Blakely SQL Schema & Environment.md,text/markdown,21426,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
+1FEPldEvKBbx4gIByktK4CtBNDAAVj_WE,Client FBW Playbook & Quirks.md,text/markdown,17815,notebook_output,process,pending,,"LLM-written, but may hold team confirmations found nowhere else"
 1DGI6O-vuqVO9YTG7AwxwHYJJHsVadbWlnAhoOWcVx9Q,Anton clarify the question name building.,application/vnd.google-apps.document,8835,other,process,pending,,
 1icx1lXAUXSMypVGfyoQvqnwxHzhhKGLxH23MRoUwN7s,Blakely_DP_PMX_CVR_Audit_Playbook.md v1.2,application/vnd.google-apps.document,6250,other,process,pending,,
 1eWkrh0s0jmAqvedmc2NjBWywqcoWYITP,16216 FBW Holiday donor DM PMX.pdf,application/pdf,4006425,reference_scan,process,pending,,scanned reference material
@@ -45,20 +53,33 @@ drive_id,title,mime,size,category,decision,status,gold_path,note
 19LGoyQVvj7wmrKWF0e4RVWJXevwEilvot4Oy5jPAnq8,Template -Final script ,application/vnd.google-apps.document,8565,sql_native,process,done,corpus/gold/03_dex/G09_native_sql_index.md,native text — exact characters
 19eQb2KHbhyw6bQQ7woC74PWU1VTpAg_-mPR0LtvinFA,Template-Mid-Point-Script,application/vnd.google-apps.document,11227,sql_native,process,done,corpus/gold/03_dex/G09_native_sql_index.md,native text — exact characters
 1dk96l_ftL_EQF_jlH2GBRvWxGyulekC4fo_4sQ1oC-g,Template-segmentation-QC-Script,application/vnd.google-apps.document,5213,sql_native,process,done,corpus/gold/03_dex/G09_native_sql_index.md,native text — exact characters
+1dBYGonxGXs2Kgo9WH35lyGbtDgWR3S8trsOtJ_a0C0s,Dbo.ProcessSamples_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,resource,corpus/procedures/dbo.ProcessSamples.sql,line breaks lost on paste: 1 live statement sits inside a comment
+1eYbXzHMytU2y5KusBiBhvNjSEBRRKI97R84GJ8DLOoM,Dbo.Splitfield_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.SplitField.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1ENLeJNlOjSVLuSgSnarWbJoidDOhkgol6h5_cANtTwI,Dbo.selectSamples_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.SelectSamples.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1FoIeToNURcgjxUqcwRlB8H8pufNpox6VKrcQsE8jz_s,FBW.CapValue_scalarfucntion,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/FBW.CapValue.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1NyZFlDDmLvwPJStdffIr5SejZrHo1ZxKp_swAjOK_YM,FBW.CreateExportTable_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/FBW.CreateExportTable.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1Uu7sh7Sl2m-420HUX7mEx78xZToRFIQY_d0J6Gt5fCo,FBW.DataHygiene_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,resource,corpus/procedures/FBW.DataHygiene.sql,line breaks lost on paste: 3 live statements sit inside comments
+1AyQ_ud6nFebccDcznGQ1fWb-6ZCvYlMv8mMwP6byhlE,FBW_CreateGrids_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,resource,corpus/procedures/FBW.CreateGrids.sql,line breaks lost on paste: 20 live statements sit inside comments
+1BzNY5qOiSyOQzNH-yBJPvl3b0m_Pe5LWT0-0Q-HODZk,FBW_GridCalc_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/FBW.GridCalc.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1teUZZKQzzj5TAhQ7HWRBr1h0yLvZN9qNgNazKlWgHjc,dbo.Splitpackage_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.SplitPackage.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1Tmkr4Dt_pvV1M8qky7nG4VGG88KkzFHdsGKA8BwF1pg,dbo.uspGrossCounts_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.uspGrossCounts.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1bz0mm7LxB2wP0X2sWKzJlnDEY_K6iDysbZ1VMcNeOmg,dbo.uspfinalPMXCounts_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.uspFinalPMXCounts.sql,"re-pasted as a Doc; verified, 0 damage findings"
+1oANj4TLepgQuF321rnGMtLDCaqi23eJ5m8aVs368cfI,dbo_createpackagecounts_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.CreatePackageCounts.sql,"re-pasted as a Doc; verified, 0 damage findings"
+11kKl3TYMxcm5r137d4f41zEnEBXiK5Ulk7B7uzfeN7U,do.finalcounts_storedproc,application/vnd.google-apps.document,0,sql_native_proc,process,done,corpus/procedures/dbo.FinalCounts.sql,"re-pasted as a Doc; verified, 0 damage findings"
 14-YrQCWTEdl00XeIL0EdxMVlNzGptSxO,FBW-CreateExportTable_storedproc.pdf,application/pdf,3949762,sql_scan,delete,delete,,"duplicate of FBW_CreateExportTable (same proc, 1 day apart)"
-1CGu_7ylLzJJq_FgaSWp8cmlDX-LqUm_L,FBW-DataHygiene_storedproc.pdf,application/pdf,1574191,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1cCkIcvjYTf9z7ZO7xOMGt9MluVog4Jr5,FBW_CapValue_Scalarfunction.pdf,application/pdf,835011,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1aE-kIrUAtevNCRsFBhRkz0KLMZ8h8juL,FBW_CreateExportTable_storedproc.pdf,application/pdf,2509977,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1Mz3fBXGTzN5RRP1aixnxKENoeYSAnE2q,FBW_CreateGrids_storedproc.pdf,application/pdf,4619894,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1E6pZNb7y7NI7oI1ECpWARVf9ertXm6-E,FBW_GridCalc_scalarfunction.pdf,application/pdf,1424610,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1hldcmN3dzQMUpNrWE5kRsOevEt78WP4Y,FBW_SplitField_storedproc.pdf,application/pdf,954981,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1dCht5XwrDGCr85AR3e9aFb6o60D818QX,FBW_SplitPackage_storedproc.pdf,application/pdf,1669699,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1cokOkbxXESEo7KyKfnCq1AW3nT0z0_18,dbo_SelectSamples_storedpric.pdf,application/pdf,756900,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1ulETbKb6C38wuZlI6Dv0E4IFgNx1SeSX,dbo_createpackagecounts_storedproc.pdf,application/pdf,4119766,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1v-T5n9jrIQG_CEd0g5Ne4P7quIKfOnug,dbo_finalcounts_storedproc.pdf,application/pdf,4336814,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1r9t7oOQm3ZVej8_uTvKPqi6-Z0jjwxI-,dbo_processSamples_storedproc.pdf,application/pdf,869850,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1e8bRcGfb5tsmQYr8WjSp_nk3X70LqoOU,dbo_uspFinalPMXCounts_storedproc.pdf,application/pdf,1114589,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
-1EBVL6pN3fLfdAyE2hp2yfQsDU0FfXDFn,dbo_uspGrossCounts_storedproc.pdf,application/pdf,718152,sql_scan,resource,resource,,"SSMS screenshot: order scrambled, lines clipped, operators lost"
+1CGu_7ylLzJJq_FgaSWp8cmlDX-LqUm_L,FBW-DataHygiene_storedproc.pdf,application/pdf,1574191,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1cCkIcvjYTf9z7ZO7xOMGt9MluVog4Jr5,FBW_CapValue_Scalarfunction.pdf,application/pdf,835011,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1aE-kIrUAtevNCRsFBhRkz0KLMZ8h8juL,FBW_CreateExportTable_storedproc.pdf,application/pdf,2509977,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1Mz3fBXGTzN5RRP1aixnxKENoeYSAnE2q,FBW_CreateGrids_storedproc.pdf,application/pdf,4619894,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1E6pZNb7y7NI7oI1ECpWARVf9ertXm6-E,FBW_GridCalc_scalarfunction.pdf,application/pdf,1424610,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1hldcmN3dzQMUpNrWE5kRsOevEt78WP4Y,FBW_SplitField_storedproc.pdf,application/pdf,954981,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1dCht5XwrDGCr85AR3e9aFb6o60D818QX,FBW_SplitPackage_storedproc.pdf,application/pdf,1669699,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1cokOkbxXESEo7KyKfnCq1AW3nT0z0_18,dbo_SelectSamples_storedpric.pdf,application/pdf,756900,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1ulETbKb6C38wuZlI6Dv0E4IFgNx1SeSX,dbo_createpackagecounts_storedproc.pdf,application/pdf,4119766,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1v-T5n9jrIQG_CEd0g5Ne4P7quIKfOnug,dbo_finalcounts_storedproc.pdf,application/pdf,4336814,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1r9t7oOQm3ZVej8_uTvKPqi6-Z0jjwxI-,dbo_processSamples_storedproc.pdf,application/pdf,869850,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1e8bRcGfb5tsmQYr8WjSp_nk3X70LqoOU,dbo_uspFinalPMXCounts_storedproc.pdf,application/pdf,1114589,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
+1EBVL6pN3fLfdAyE2hp2yfQsDU0FfXDFn,dbo_uspGrossCounts_storedproc.pdf,application/pdf,718152,sql_scan,resource,superseded,,replaced by the re-pasted Google Doc
 1g88onVswQxF5mE3vgUORC9H7gxb_8gRM,02-direct response 101,application/pdf,29718339,training_deck,process,resource,,"29MB, zero extractable text - re-source or re-export with OCR"
 1VeTkwRdcwYopu4j2fFB1ee4iCqn3tbnJ,05- The data team and how a job runs.pdf,application/pdf,14477962,training_deck,process,done,corpus/gold/01_foundation/G01_data_team_and_job_lifecycle.md,PowerPoint slide deck
 1sZx6awmIozmNRevzIlZ1avpl4LX0vBqS,06- Data Plans and the PMX.pdf,application/pdf,11942087,training_deck,process,done,corpus/gold/02_segmentation/G02_data_plans_and_pmx.md,PowerPoint slide deck

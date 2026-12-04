@@ -1,0 +1,4 @@
+USE [99998F - FBW Training - RV]GO/****** Object:  StoredProcedure [dbo].[uspGrossCounts]    Script Date: 12/4/2026 2:31:19 PM ******/SET ANSI_NULLS ONGOSET QUOTED_IDENTIFIER ONGOALTER Procedure [dbo].[uspGrossCounts] asBEGINSET NOCOUNT ONDECLARE @cols varchar(max);WITH CTE AS (SELECT DISTINCT PackageVersion FROM EXPORT)select @cols = STRING_AGG(quotename(isnull(packageversion,'Missing')),',') WITHIN Group (order by cast(replace(packageversion, 'P', '') as int) asc)  FROM CTE
+
+
+  Declare @sqlQuery nvarchar(max)set @sqlQuery =N'select Priority,Segment,AppealCode,PackageCode,' + replace(@cols, ',', ' + ') + ' as [Total],'+@cols+' FROM (  select E.UniqueID,E.Priority, E.Segment, E.AppealCode, E.PackageCode,E.PackageVersion  FROM Export E  inner Join tblSegments S  on S.priority = E.priority ) AS TABLE1  PIVOT (count(UniqueID) FOR PackageVersion in ('+@cols+')) AS TABLE2  ORDER by Priority'SET NOCOUNT OFFexec (@sqlQuery)END
