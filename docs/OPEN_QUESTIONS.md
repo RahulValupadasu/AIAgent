@@ -46,17 +46,57 @@ should not. **Each needs a decision, not a confirmation.**
 
 ## Claims from the notebook `.md` files
 
-The `.md` files in `00_RAW/notebook_output` are LLM-written but reportedly
-carry answers from Jeff, Anton and Dan that exist in no other source. Each
-claim in them gets one of three outcomes:
+**All eight files have now been read and triaged.** They are promoted into
+`10_CURATED/06_playbooks/` as `P01`-`P08` with a curator's note on each. The
+triage policy was applied as agreed; the outcome was that almost nothing was a
+restatement (measured claim-level overlap with the curated layer: 28.6%
+Jaccard, and complementary rather than duplicative - see `docs/FINDINGS.md`).
 
-1. **Restates a source already held** → dropped, so the same fact is not
-   counted twice.
-2. **New, and traceable to a named person** → `05_confirmed/`, attributed.
-3. **New, with no traceable source** → **listed here**, for someone to
-   confirm or reject.
+Reading them surfaced the following, which are now live open questions.
 
-*Not yet triaged — the eight files are the next batch of work.*
+### Contradictions inside the playbook set itself
+
+| # | Question | Why it is open |
+|---|---|---|
+| 12 | **What does `BOC` mean on the Hot List?** | `P05 §7` lists `BOC` as unconfirmed and says explicitly *do not guess*. `P04 §1.2` confidently decodes `BOC in revs` as "Back of Carrier artwork in revisions". Two files in the same set, one guessing where the other forbade it. `P05` is the safer reading. Ask Dan, Anton or Jeff |
+| 13 | **`Test No Upgrade` maximum cap: `$1,000/$1,500/$1,750` or `$1,000/$1,250/$1,500`?** | `[FBW].[CreateGrids]` caps at the first set; the `16216` Grid tab lists the second for all `$1,000+` gifts. Matches what I read in the procedure. `P08` says follow the procedure and flag it - correct, but it is still unresolved. **This one changes the amount printed on a donor's reply coupon.** Ask Jeff |
+| 14 | **Panel `K` - flat `Control No Upgrade`, or grouped with `I`?** | The `16216` Data Plan assigns Panel `K` (Balance) flat `Control No Upgrade` regardless of 2026 giving; KT 15 briefly grouped `I` and `K` on the 2026 check. Follow the Data Plan; confirm with Jeff |
+
+### Internals asserted but not checkable
+
+| # | Question | Why it is open |
+|---|---|---|
+| 15 | **Nine QC views and functions are described, and none of their definitions exist in this corpus.** `vwCvrVariables`, `vwCvrAsksCheck`, `vwQCGridCalculations`, `vwQCGridRepeatValues`, `vwQCDuplicatesInExport`, `vwQCCheckPhoneEmail`, `vwForeignCharacters`, `vwSampleRecords`, `fnAppEmailCheck` | Six are *referenced* in byte-exact SQL, so they exist. But every statement about what they do is hearsay - including the claimed `MIN` bug in `vwCvrVariables` ("Newest Gift Year" returning the oldest year) and the `Ask4` behaviour of `vwCvrAsksCheck`. **The `MIN` bug is worth sourcing: if real it is a live QC defect.** Script them out of SSMS and add to `20_CODE/verified/` |
+| 16 | **Does `dbo.vwQCCheckPhoneEmail` flag a blank `Preferred_Phone1` when `Phone2`/`Phone3` is populated?** | Jeff's left-packing standard is only *required* if it does. `P04 §5` flags this itself. Needs the view definition |
+| 17 | **Is the `_Warrens` export view really used for every vendor?** | `P02 §8` says so. The string "Warrens" appears nowhere in the byte-exact corpus. Unverified |
+| 18 | **Single-sourced counts with nothing to check them against** | The 100-column `dbo.Export` contract, `model` at 45 tables / 79 procedures / 35 views, and the 68M-record `Cleansing.NamesArchive`. All plausible, none corroborated. Low risk, but do not quote them as established |
+
+### A hazard in the "verbatim" Runbook 1 pattern
+
+| # | Question | Why it is open |
+|---|---|---|
+| 19 | **`P06` presents Runbook 1 Steps 4-12 as a verbatim global pattern, including specific `F`-column renames** (`F2`->`Segment`, `F5`->`DonationMatrix`, dropping `F4`/`F12`/`F13`). The `DB & Data Plan Prep` and `Segmentation` templates are **not** in this corpus in native text, so this cannot be checked - and `F`-column positions are specific to one Data Plan's column layout | Running that `sp_rename` block as given on a different Data Plan renames the wrong columns, and the damage is silent: `tblSegments` builds, and the segmentation runs against mislabelled criteria. **Flagged in the `P06` curator's note. Get the two templates as `.sql` files to close this** |
+
+### Resolved by reading the files
+
+- **Tangibility affected band: `$670` vs `$801`** - *not a conflict.* Both are right for
+  different matrices: `1000/1.5 = $667` on the 1.5x Test Upgrade and Stretch grids,
+  `1000/1.25 = $800` on the 1.25x Upgrade grid. `$670` is the outer floor. Recorded in
+  `00_AGENT_GUIDE.md §6` and the `P08` curator's note.
+- **`spo` vs `usp` (question 11 above)** - still unexplained, but `P07` independently lists
+  both prefixes as real, which corroborates the byte-exact finding. Lower priority now.
+- **The `Postcard` name-building NULL-salutation hazard** - `P08` claimed it; **verified against
+  byte-exact source.** The inner `CASE` for `Primary_Key_Indicator = 'I'` has no `ELSE`. Promoted
+  out of "open question" into a known defect in `00_AGENT_GUIDE.md §6`.
+- **The `@RunSamples` guard trap** - `P06` claimed it; **verified against the byte-exact
+  `dbo.ProcessSamples`.** Passing `0` restores the saved samples via the `ELSE` branch, so
+  guarding the `EXEC` loses them. Promoted to a known defect.
+
+### Still missing a procedure
+
+| # | Question | Why it is open |
+|---|---|---|
+| 20 | **There is no line-by-line Dumps & Counts checklist.** Dan confirmed the Primary Segmentation Programmer *owns* the review; nobody has written down what the review consists of | `P05 §7` flags this. Worth capturing during the first live job |
 
 ## How to use this file going forward
 
